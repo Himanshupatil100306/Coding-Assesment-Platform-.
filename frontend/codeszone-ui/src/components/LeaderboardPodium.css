@@ -1,0 +1,96 @@
+.cz-podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 28px;
+  margin-bottom: 26px;
+  padding: 24px 16px 0;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 70%);
+}
+
+.cz-podium-col {
+  flex: 1;
+  max-width: 170px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cz-podium-crown {
+  font-size: 30px;
+  line-height: 1;
+  color: #facc15;
+  text-shadow: 0 0 14px rgba(250, 204, 21, 0.7);
+}
+
+.cz-podium-avatar {
+  width: 52px;
+  height: 52px;
+  margin-top: 6px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.cz-podium-name {
+  width: 100%;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cz-podium-points {
+  margin: 4px 0 10px;
+  font-weight: 800;
+  font-size: 17px;
+  color: #4ade80;
+}
+
+.cz-podium-bar {
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  transform-origin: bottom;
+  animation: cz-podium-rise 0.7s ease-out both;
+}
+
+.place-1 .cz-podium-avatar { border-color: #facc15; box-shadow: 0 0 18px rgba(250, 204, 21, 0.55); }
+.place-2 .cz-podium-avatar { border-color: #cbd5e1; }
+.place-3 .cz-podium-avatar { border-color: #d08b62; }
+
+.place-1 .cz-podium-bar { height: 140px; background: linear-gradient(180deg, #e9bd55, #75511c); box-shadow: 0 0 24px rgba(233, 189, 85, 0.35); }
+.place-2 .cz-podium-bar { height: 95px; background: linear-gradient(180deg, #cbd5e1, #4b5d70); }
+.place-3 .cz-podium-bar { height: 72px; background: linear-gradient(180deg, #cf9066, #6a3f2c); }
+
+.cz-podium-col.empty { opacity: 0.4; }
+
+@keyframes cz-podium-rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@media (max-width: 600px) {
+  .cz-podium { gap: 10px; padding: 16px 8px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-podium-bar { animation: none; }
+}

@@ -1,0 +1,46 @@
+/* The position is set from ChatBot.jsx, so the assistant can be dragged */
+.cz-bot { position: fixed; width: 56px; height: 56px; z-index: 900; }
+.cz-bot button { font: inherit; cursor: pointer; }
+.cz-bot button:disabled { opacity: 0.5; cursor: default; }
+.cz-bot-toggle { width: 56px; height: 56px; padding: 0; border: 3px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 8px 22px rgba(79, 70, 229, 0.45); touch-action: none; }
+.cz-bot .cz-bot-toggle { cursor: grab; }
+.cz-bot .cz-bot-toggle:active { cursor: grabbing; }
+.cz-bot-window header { cursor: move; touch-action: none; user-select: none; }
+.cz-bot-window header strong { display: flex; align-items: center; gap: 8px; }
+
+.cz-bot-window {
+  position: absolute;
+  width: min(360px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f1f5f9;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.35);
+}
+.cz-bot-window header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #2563eb; color: #fff; }
+.cz-bot-window header button { background: none; border: 0; color: #fff; display: flex; }
+
+.cz-bot-messages { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.cz-bot-msg { max-width: 85%; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.cz-bot-msg.bot { align-self: flex-start; background: #1e293b; }
+.cz-bot-msg.me { align-self: flex-end; background: #2563eb; color: #fff; }
+.cz-bot-msg button { display: block; margin-top: 6px; padding: 0; border: 0; background: none; color: #60a5fa; font-weight: 700; }
+
+.cz-bot-chips { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; padding: 0 12px 10px; }
+.cz-bot-chips button { white-space: nowrap; padding: 6px 10px; border-radius: 999px; border: 1px solid #334155; background: transparent; color: inherit; font-size: 12px; }
+
+.cz-bot-window form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #334155; }
+.cz-bot-window input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid #334155; background: transparent; color: inherit; font: inherit; font-size: 14px; }
+.cz-bot-window form button { padding: 0 14px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; display: flex; align-items: center; }
+
+:root[data-theme="light"] .cz-bot-window { background: #ffffff; color: #0f172a; border-color: #dbe3ef; }
+:root[data-theme="light"] .cz-bot-msg.bot { background: #f1f5f9; }
+:root[data-theme="light"] .cz-bot-msg button { color: #1d4ed8; }
+:root[data-theme="light"] .cz-bot-chips button,
+:root[data-theme="light"] .cz-bot-window input,
+:root[data-theme="light"] .cz-bot-window form { border-color: #dbe3ef; }
+
+@media print { .cz-bot { display: none; } }

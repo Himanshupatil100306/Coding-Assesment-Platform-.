@@ -1,0 +1,60 @@
+.cz-pr { width: 100%; max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.cz-pr h2, .cz-pr h3 { margin: 0; }
+.cz-pr-head h2 { font-size: 28px; }
+.cz-pr-head p { margin: 4px 0 0; font-size: 14px; opacity: 0.7; }
+
+.cz-pr-card header { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.cz-pr-card header > span { width: 40px; height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; color: #3b82f6; background: rgba(59, 130, 246, 0.14); }
+.cz-pr-card header p { margin: 2px 0 0; font-size: 13px; opacity: 0.65; }
+.cz-pr-card.danger header > span { color: #ef4444; background: rgba(239, 68, 68, 0.14); }
+.cz-pr-card.danger { border-color: rgba(239, 68, 68, 0.45); }
+
+.cz-pr-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(148, 163, 184, 0.25); }
+.cz-pr-row > div:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 220px; }
+.cz-pr-row small { font-size: 12px; opacity: 0.65; overflow-wrap: anywhere; }
+.cz-pr-control { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: 0 1 auto; }
+
+.cz-pr select, .cz-pr input[type="password"], .cz-pr input[type="email"] {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(148, 163, 184, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+.cz-pr select { max-width: 260px; }
+.cz-pr option { color: #0f172a; }
+.cz-pr input[type="range"] { width: 180px; accent-color: #2563eb; }
+
+.cz-pr-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(148, 163, 184, 0.16); }
+.cz-pr-seg button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.cz-pr-seg button.active { background: #2563eb; color: #fff; }
+
+.cz-pr-switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+.cz-pr-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.cz-pr-switch span { position: absolute; inset: 0; border-radius: 999px; background: rgba(148, 163, 184, 0.45); transition: background 0.2s ease; }
+.cz-pr-switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s ease; }
+.cz-pr-switch input:checked + span { background: #2563eb; }
+.cz-pr-switch input:checked + span::after { transform: translateX(20px); }
+.cz-pr-switch input:focus-visible + span { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+.cz-pr-preview { margin: 14px 0 0; padding: 14px; border-radius: 12px; overflow-x: auto; font-family: ui-monospace, Consolas, monospace; line-height: 1.5; }
+.cz-pr-preview.dark { background: #0f172a; color: #e2e8f0; }
+.cz-pr-preview.light { background: #f8fafc; color: #0f172a; border: 1px solid #dbe3ef; }
+
+.cz-pr-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.45); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.cz-pr-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+.cz-pr-btn.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+.cz-pr-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; background: rgba(148, 163, 184, 0.16); }
+
+.cz-pr-form { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 0 16px; }
+.cz-pr-form input { flex: 1 1 200px; min-width: 0; }
+.cz-pr-form small { flex-basis: 100%; opacity: 0.65; }
+.cz-pr-msg { flex-basis: 100%; margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #fff; }
+.cz-pr-msg.ok { background: #15803d; }
+.cz-pr-msg.bad { background: #b91c1c; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-pr-switch span, .cz-pr-switch span::after { transition: none; }
+}

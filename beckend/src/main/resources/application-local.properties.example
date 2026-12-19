@@ -1,0 +1,7 @@
+# Copy this file to application-local.properties (same folder) and fill in your own values.
+# application-local.properties is ignored by Git, so your secrets are never uploaded.
+spring.datasource.password=YOUR_POSTGRES_PASSWORD
+jwt.secret=A_RANDOM_STRING_OF_AT_LEAST_32_CHARACTERS
+google.client-id=YOUR_GOOGLE_OAUTH_WEB_CLIENT_ID_OR_LEAVE_EMPTY
+app.admin.email=YOUR_ADMIN_EMAIL
+app.admin.password=CHOOSE_AN_ADMIN_PASSWORD

@@ -1,0 +1,149 @@
+/* ===== Light theme for the whole website =====
+   Everything here applies only when <html data-theme="light">. The dark theme is not changed.
+   Many pages set colours inline, so those are matched by the rgb() text the browser stores in "style". */
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="light"] body { background: #f1f5f9; color: #0f172a; }
+
+/* ---------- page backgrounds ---------- */
+:root[data-theme="light"] :is(.cz-dash-layout, .cz-dash-layout.light-mode, .cz-comp-room, .cz-cert-page, .lp-root, .cz-auth-wrapper) {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* ---------- white cards and panels ---------- */
+:root[data-theme="light"] :is(.cz-sidebar, .cz-glass-panel, .cz-comp-card, .cz-comp-state, .cz-comp-modal, .lp-card, .lp-float) {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #dbe3ef;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="light"] .cz-comp-state.warn { border-color: #d97706; }
+:root[data-theme="light"] .cz-comp-state.danger { border-color: #dc2626; }
+
+/* ---------- sidebar and top bar ---------- */
+:root[data-theme="light"] .cz-sidebar-logo { color: #0f172a; }
+:root[data-theme="light"] .cz-nav-item { color: #475569; }
+:root[data-theme="light"] .cz-nav-item:hover { color: #0f172a; background: #eff6ff; }
+:root[data-theme="light"] .cz-nav-item.active { color: #ffffff; background: linear-gradient(90deg, #1d4ed8, #2563eb); }
+:root[data-theme="light"] .cz-nav-item[style*="color: rgb(250, 204, 21)"] { color: #a16207 !important; }
+:root[data-theme="light"] .cz-sidebar-promo { background: #eff6ff; border-color: #bfdbfe; }
+:root[data-theme="light"] :is(.cz-search-box input, .cz-theme-toggle, .cz-user-pill) {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* ---------- dashboard content ---------- */
+:root[data-theme="light"] .cz-banner,
+:root[data-theme="light"] .lp-cta-box { background: linear-gradient(90deg, #e0f2fe, #e0e7ff 55%, #ede9fe); border-color: #bfdbfe; box-shadow: none; }
+:root[data-theme="light"] .cz-banner h1 { color: #0f172a; }
+:root[data-theme="light"] :is(.cz-banner p, .cz-stat-sub, .lp-cta-box p, .lp-hero p) { color: #334155; }
+:root[data-theme="light"] .cz-stat-card { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07); }
+:root[data-theme="light"] .cz-stat-card.purple { background: #f3f0ff; }
+:root[data-theme="light"] .cz-stat-card.teal { background: #e9fbf6; }
+:root[data-theme="light"] .cz-stat-card.amber { background: #fff7e6; }
+:root[data-theme="light"] .cz-stat-card.blue { background: #ebf5ff; }
+:root[data-theme="light"] .cz-stat-icon { color: #1e3a8a !important; }
+:root[data-theme="light"] .cz-runtime-track { background: #e2e8f0; }
+:root[data-theme="light"] .cz-arena-card { background: #f8fafc; border-color: #e2e8f0; }
+:root[data-theme="light"] .cz-badge-live { color: #3730a3; background: #e0e7ff; }
+:root[data-theme="light"] .cz-badge-upcoming { color: #854d0e; background: #fef3c7; }
+
+/* ---------- leaderboard podium ---------- */
+:root[data-theme="light"] .cz-podium { background: radial-gradient(circle at 50% 0%, #e0f2fe, #f8fafc 75%); border-color: #bae6fd; }
+:root[data-theme="light"] .cz-podium-points { color: #15803d; }
+:root[data-theme="light"] .cz-podium-crown { color: #ca8a04; }
+:root[data-theme="light"] .cz-podium-bar { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }
+
+/* ---------- contests ---------- */
+:root[data-theme="light"] :is(.cz-comp-sub, .cz-comp-desc, .cz-comp-subtext, .cz-comp-label, .cz-comp-empty, .cz-comp-table th, .cz-comp-stat span, .cz-comp-state p) { color: #475569; }
+:root[data-theme="light"] :is(.cz-comp-meta, .cz-comp-rule-list) { color: #334155; }
+:root[data-theme="light"] .cz-comp-tab:not(.active) { background: #ffffff; color: #475569; border-color: #cbd5e1; }
+:root[data-theme="light"] .cz-comp-tab:not(.active) .cz-comp-count { background: #e2e8f0; }
+:root[data-theme="light"] .cz-comp-icon { background: #fef9c3; color: #a16207; }
+:root[data-theme="light"] :is(.cz-comp-clock, .cz-comp-bigclock) { color: #0369a1; }
+:root[data-theme="light"] .cz-comp-winner { color: #a16207; }
+:root[data-theme="light"] :is(.cz-comp-score, .cz-comp-live-dot) { color: #15803d; }
+:root[data-theme="light"] .cz-comp-badge.live { color: #166534; background: #dcfce7; }
+:root[data-theme="light"] .cz-comp-badge.upcoming { color: #854d0e; background: #fef3c7; }
+:root[data-theme="light"] .cz-comp-badge.completed { color: #334155; background: #e2e8f0; }
+:root[data-theme="light"] .cz-comp-badge.dq { color: #991b1b; background: #fee2e2; }
+:root[data-theme="light"] .cz-comp-btn.ghost { color: #0369a1; }
+:root[data-theme="light"] .cz-comp-btn.danger { color: #991b1b; background: #fee2e2; }
+:root[data-theme="light"] .cz-comp-btn.amber { color: #854d0e; background: #fef3c7; }
+:root[data-theme="light"] .cz-comp-btn.green,
+:root[data-theme="light"] .cz-submit-btn.green { background: #15803d; color: #ffffff; }
+:root[data-theme="light"] :is(.cz-comp-notice, .cz-comp-stat, .cz-comp-table td) { background: #f8fafc; border-color: #e2e8f0; }
+:root[data-theme="light"] .cz-comp-notice.error { color: #b91c1c; }
+:root[data-theme="light"] .cz-comp-notice.ok { color: #15803d; }
+:root[data-theme="light"] .cz-comp-table tr.me td { background: #dbeafe; }
+:root[data-theme="light"] .cz-comp-table tr.gold td { background: #fef9c3; }
+:root[data-theme="light"] .cz-comp-table tr.silver td { background: #eef2f7; }
+:root[data-theme="light"] .cz-comp-table tr.bronze td { background: #ffedd5; }
+:root[data-theme="light"] .cz-comp-table tr.dq td { background: #fee2e2; }
+:root[data-theme="light"] :is(.cz-comp-field, .cz-comp-picker, .cz-comp-code) { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+:root[data-theme="light"] .cz-comp-room-bar { background: #ffffff; border-color: #dbe3ef; }
+:root[data-theme="light"] :is(.cz-comp-left, .cz-comp-left-tabs) { border-color: #dbe3ef; }
+:root[data-theme="light"] .cz-comp-right-bar { background: #e2e8f0; }
+:root[data-theme="light"] .cz-comp-left-tab.active { color: #0f172a; border-bottom-color: #0284c7; }
+:root[data-theme="light"] .cz-comp-timer { background: #dbeafe; color: #1e3a8a; }
+:root[data-theme="light"] .cz-comp-timer.warn { background: #fef3c7; color: #854d0e; }
+:root[data-theme="light"] .cz-comp-timer.danger { background: #fee2e2; color: #991b1b; }
+:root[data-theme="light"] .cz-comp-rules { background: #fffbeb; color: #854d0e; }
+:root[data-theme="light"] .cz-comp-rules ul { color: #78350f; }
+:root[data-theme="light"] .cz-comp-check { color: #0f172a; }
+
+/* ---------- landing page ---------- */
+:root[data-theme="light"] .lp-btn-ghost { background: #ffffff; color: #1e293b; border-color: #cbd5e1; }
+:root[data-theme="light"] .lp-link { color: #a16207; }
+:root[data-theme="light"] .lp-pill { color: #0369a1; background: #e0f2fe; }
+:root[data-theme="light"] .lp-accent { background: linear-gradient(90deg, #0369a1, #4338ca); -webkit-background-clip: text; background-clip: text; }
+:root[data-theme="light"] :is(.lp-langs, .lp-card p, .lp-footer) { color: #475569; }
+:root[data-theme="light"] .lp-card-icon { color: #1d4ed8; }
+:root[data-theme="light"] .lp-float-code { color: #1d4ed8; }
+
+/* ---------- inline dark backgrounds ---------- */
+/* page level */
+:root[data-theme="light"] :is([style*="background: rgb(9, 13, 22)"], [style*="background: rgb(5, 8, 17)"]) { background: #f8fafc !important; }
+/* inputs, menus and cards */
+:root[data-theme="light"] :is([style*="background: rgb(15, 23, 42)"], [style*="background: rgb(17, 24, 39)"], [style*="background: rgba(15, 23, 42"], [style*="background: rgba(30, 41, 59"]) {
+  background: #ffffff !important;
+  border-color: #cbd5e1;
+}
+/* secondary surfaces: toolbars, code boxes, small buttons */
+:root[data-theme="light"] :is([style*="background: rgb(30, 41, 59)"], [style*="background: rgb(51, 65, 85)"]) { background: #e2e8f0 !important; }
+:root[data-theme="light"] [style*="background: rgb(31, 19, 21)"] { background: #fef2f2 !important; }
+:root[data-theme="light"] :is([style*="background: rgb(42, 36, 18)"], [style*="background: rgb(28, 23, 8)"]) { background: #fffbeb !important; }
+:root[data-theme="light"] [style*="background: rgb(12, 74, 110)"] { background: #e0f2fe !important; }
+/* the Problems page itself uses the input colour as its page background */
+:root[data-theme="light"] [style*="min-height: 90vh"] { background: #f1f5f9 !important; }
+:root[data-theme="light"] :is([style*="solid rgb(51, 65, 85)"], [style*="solid rgb(30, 41, 59)"], [style*="solid rgba(51, 65, 85"]) { border-color: #cbd5e1 !important; }
+
+/* ---------- inline text colours ----------
+   ^= and "; color" make sure that background-color and border-color are not matched.
+   The dark picture panel of the login pages is left alone. */
+:root[data-theme="light"] :is([style^="color: rgb(148, 163, 184)"], [style*="; color: rgb(148, 163, 184)"]):not(.cz-cube-slider *) { color: #475569 !important; }
+:root[data-theme="light"] :is([style^="color: rgb(203, 213, 225)"], [style*="; color: rgb(203, 213, 225)"]) { color: #334155 !important; }
+:root[data-theme="light"] :is([style^="color: rgb(226, 232, 240)"], [style*="; color: rgb(226, 232, 240)"]) { color: #1e293b !important; }
+:root[data-theme="light"] :is([style^="color: rgb(74, 222, 128)"], [style*="; color: rgb(74, 222, 128)"], [style^="color: rgb(52, 211, 153)"], [style*="; color: rgb(52, 211, 153)"]):not(.cz-cube-slider *) { color: #15803d !important; }
+:root[data-theme="light"] :is([style^="color: rgb(250, 204, 21)"], [style*="; color: rgb(250, 204, 21)"], [style^="color: rgb(253, 230, 138)"], [style*="; color: rgb(253, 230, 138)"], [style^="color: rgb(252, 211, 77)"], [style*="; color: rgb(252, 211, 77)"], [style^="color: rgb(254, 243, 199)"], [style*="; color: rgb(254, 243, 199)"]) { color: #854d0e !important; }
+:root[data-theme="light"] :is([style^="color: rgb(56, 189, 248)"], [style*="; color: rgb(56, 189, 248)"], [style^="color: rgb(125, 211, 252)"], [style*="; color: rgb(125, 211, 252)"], [style^="color: rgb(147, 197, 253)"], [style*="; color: rgb(147, 197, 253)"]):not(.cz-cube-slider *) { color: #0369a1 !important; }
+:root[data-theme="light"] :is([style^="color: rgb(248, 113, 113)"], [style*="; color: rgb(248, 113, 113)"], [style^="color: rgb(252, 165, 165)"], [style*="; color: rgb(252, 165, 165)"]) { color: #b91c1c !important; }
+
+/* white text is changed only where its background is now light (white text on blue/green buttons stays) */
+:root[data-theme="light"] :is(.cz-user-pill, .cz-sidebar-promo) > :is(span, div)[style*="color: rgb(255, 255, 255)"] { color: #0f172a !important; }
+:root[data-theme="light"] :is(
+  [style*="background: rgb(9, 13, 22)"],
+  [style*="background: rgb(15, 23, 42)"],
+  [style*="background: rgb(30, 41, 59)"],
+  [style*="background: rgb(51, 65, 85)"],
+  [style*="background: rgba(15, 23, 42"],
+  [style*="background: transparent"],
+  [style*="background: none"],
+  [style*="min-height: 90vh"]
+):is([style^="color: rgb(255, 255, 255)"], [style*="; color: rgb(255, 255, 255)"]) { color: #0f172a !important; }
+
+/* floating language picker */
+:root[data-theme="light"] [role="listbox"] button { color: #0f172a !important; }
+:root[data-theme="light"] [role="group"] input { color: #0f172a !important; }

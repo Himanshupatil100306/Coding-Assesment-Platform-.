@@ -1,0 +1,26 @@
+.cz-glass-panel.cz-org-group { margin: 0; min-width: 0; }
+.cz-org-group legend { padding: 0 8px; font-size: 17px; font-weight: 700; }
+.cz-org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.cz-org-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; min-width: 0; }
+.cz-org-field.wide { grid-column: 1 / -1; }
+.cz-org-input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; background: #0f172a; color: #f8fafc; border: 1px solid #334155; font: inherit; }
+.cz-org-input:focus-visible { outline: 2px solid #38bdf8; outline-offset: 1px; }
+.cz-org-input[readonly] { opacity: 0.7; }
+.cz-org-error { color: #f87171; font-size: 13px; }
+.cz-org-status { padding: 4px 12px; border-radius: 999px; border: 1px solid #64748b; font-size: 12px; font-weight: 700; }
+.cz-org-status.pending, .cz-org-status.resubmission_requested { border-color: #f59e0b; color: #f59e0b; }
+.cz-org-status.approved { border-color: #10b981; color: #10b981; }
+.cz-org-status.rejected, .cz-org-status.revoked { border-color: #ef4444; color: #ef4444; }
+.cz-org-docs { list-style: none; padding: 0; }
+.cz-org-docs li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 0; font-size: 13px; overflow-wrap: anywhere; }
+.cz-as-btn:disabled { opacity: 0.6; cursor: wait; }
+.cz-af-steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.cz-af-check { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.cz-af-list { max-height: 280px; overflow-y: auto; }
+.cz-af-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cz-qb-mono { font-family: ui-monospace, Consolas, monospace; }
+.cz-qb-rows { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin: 0; min-width: 0; font-size: 13px; }
+.cz-qb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cz-qb-row > .cz-org-input { flex: 1 1 220px; width: auto; }
+:root[data-theme="light"] .cz-org-input { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+:root[data-theme="light"] .cz-org-error { color: #b91c1c; }

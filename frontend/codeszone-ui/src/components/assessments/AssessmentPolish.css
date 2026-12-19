@@ -1,0 +1,38 @@
+/* Assessment module: extra visual polish (styling only) */
+
+/* page heading */
+.cz-as-title { background: linear-gradient(90deg, #f8fafc, #7dd3fc 60%, #a5b4fc); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -0.5px; }
+:root[data-theme="light"] .cz-as-title { background: linear-gradient(90deg, #0f172a, #2563eb 70%, #4f46e5); -webkit-background-clip: text; background-clip: text; }
+
+/* wizard card: gradient edge, soft glow, legend as a header */
+.cz-glass-panel.cz-org-group { position: relative; border: 1px solid rgba(99, 102, 241, 0.35); box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35), 0 0 0 1px rgba(56, 189, 248, 0.05) inset; overflow: hidden; }
+.cz-glass-panel.cz-org-group::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, #0284c7, #2563eb, #7c4dff); }
+.cz-org-group legend { float: left; width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 12px; margin: 0 0 22px; padding: 6px 0 16px; border-bottom: 1px solid rgba(71, 85, 105, 0.45); font-size: 21px; }
+.cz-org-group legend::before { content: ""; width: 6px; height: 24px; border-radius: 6px; background: linear-gradient(180deg, #38bdf8, #6366f1); }
+.cz-org-group legend + * { clear: both; }
+
+/* inputs */
+select.cz-org-input { appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.cz-org-input::placeholder { color: #64748b; }
+.cz-af-check { padding: 12px 14px; border-radius: 12px; border: 1.5px solid #334155; background: rgba(15, 23, 42, 0.5); cursor: pointer; transition: border-color 0.18s, background 0.18s; }
+.cz-af-check:hover { border-color: #38bdf8; }
+.cz-af-check input { width: 18px; height: 18px; accent-color: #3b82f6; }
+:root[data-theme="light"] .cz-af-check { background: #f8fafc; border-color: #cbd5e1; }
+
+/* buttons */
+.cz-as-btn { transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s, background 0.18s; }
+.cz-as-btn:not(.primary):hover:not(:disabled) { border-color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
+.cz-as-btn.primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(79, 70, 229, 0.45); }
+
+/* cards and dialog */
+.cz-as-card { position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.cz-as-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #0284c7, #6366f1); opacity: 0.8; }
+.cz-as-card:hover { transform: translateY(-3px); border-color: rgba(99, 102, 241, 0.6); box-shadow: 0 14px 30px rgba(2, 6, 23, 0.35); }
+.cz-as-dialog { box-shadow: 0 30px 80px rgba(2, 6, 23, 0.6); }
+.cz-as-table tbody tr:hover { background: rgba(56, 189, 248, 0.07); }
+.cz-as-badge { padding: 4px 12px; background: rgba(255, 255, 255, 0.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-as-card, .cz-as-btn { transition: none; }
+  .cz-as-card:hover, .cz-as-btn.primary:hover:not(:disabled) { transform: none; }
+}

@@ -1,0 +1,45 @@
+/* Certifications: only what the shared Assessments styles do not already cover */
+.cz-cf.cz-as-page .cz-cf-stats { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.cz-cf-next { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 8px; font-weight: 700; }
+.cz-cf-next strong { font-size: 22px; }
+.cz-cf-track { height: 8px; border-radius: 999px; overflow: hidden; background: rgba(148, 163, 184, 0.25); }
+.cz-cf-track div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #6366f1); }
+
+/* medal colour on each card */
+.cz-cf-card.bronze { --medal: #b45309; }
+.cz-cf-card.silver { --medal: #94a3b8; }
+.cz-cf-card.gold { --medal: #d97706; }
+.cz-cf-card.platinum { --medal: #0891b2; }
+.cz-cf-card.diamond { --medal: #4f46e5; }
+.cz-cf.cz-as-page .cz-as-card.cz-cf-card::before { background: var(--medal); }
+.cz-cf-level { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--medal); }
+.cz-cf-card .cz-as-badge.live::before { animation: none; }
+
+.cz-cf .cz-as-facts > .cz-cf-wide { grid-column: 1 / -1; }
+.cz-cf-wide code { font-size: 11px; font-weight: 500; }
+.cz-cf-buttons { display: flex; gap: 10px; margin-top: auto; }
+.cz-cf-buttons .cz-as-btn { flex: 1; }
+
+.cz-cf-verify { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.cz-cf-verify input { flex: 1 1 260px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.4); background: transparent; color: inherit; font: inherit; }
+.cz-cf-ok { color: #16a34a; font-weight: 700; }
+.cz-cf-bad { color: #ef4444; font-weight: 700; }
+
+/* certificate viewer */
+.cz-cf-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; padding: 20px; background: rgba(15, 23, 42, 0.85); overflow: auto; }
+.cz-cf-actions { display: flex; gap: 10px; }
+.cz-cf-actions button { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border: 0; border-radius: 10px; background: #fff; color: #0f172a; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+/* Fits the whole certificate on screen: limited by both width and height (10:7) */
+.cz-cf-paper { flex-shrink: 0; width: min(1000px, 100%, calc((100vh - 110px) * 10 / 7)); background: #fff; }
+.cz-cf-paper svg { display: block; width: 100%; height: auto; }
+
+/* Printing shows only the certificate */
+@media print {
+  body:has(.cz-cf-paper) * { visibility: hidden; }
+  body:has(.cz-cf-paper) .cz-cf-paper, body:has(.cz-cf-paper) .cz-cf-paper * { visibility: visible; }
+  .cz-cf-overlay { position: absolute; background: none; padding: 0; justify-content: flex-start; }
+  .cz-cf-actions { display: none; }
+  body:has(.cz-cf-paper) { height: 100vh; overflow: hidden; }
+  .cz-cf-paper { position: fixed; top: 0; left: 0; width: min(100vw, calc(100vh * 10 / 7)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

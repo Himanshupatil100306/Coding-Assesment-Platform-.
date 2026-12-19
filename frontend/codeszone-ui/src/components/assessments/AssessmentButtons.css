@@ -1,0 +1,59 @@
+/* Buttons: calm, professional colours and motion (styling only) */
+
+/* base: quick, subtle, no flashy effects */
+.cz-as-btn { position: relative; border-radius: 10px; font-weight: 600; letter-spacing: 0.01em;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.2s ease, transform 0.15s ease; }
+:is(.cz-as-btn, .cz-af-actions .cz-as-btn):hover:not(:disabled) { transform: translateY(-1px); }
+:is(.cz-as-btn, .cz-af-actions .cz-as-btn):active:not(:disabled) { transform: translateY(0) scale(0.98); transition-duration: 0.07s; }
+
+/* primary: one solid blue, slightly darker on hover and press */
+:is(.cz-as-btn.primary, .cz-af-actions .cz-as-btn.primary) {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); border: 1px solid #1d4ed8; color: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25), 0 4px 12px rgba(37, 99, 235, 0.22); }
+:is(.cz-as-btn.primary, .cz-af-actions .cz-as-btn.primary):hover:not(:disabled) {
+  background: linear-gradient(180deg, #2f74ee 0%, #1d4ed8 100%); border-color: #1e40af;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.25), 0 8px 20px rgba(37, 99, 235, 0.3); }
+:is(.cz-as-btn.primary, .cz-af-actions .cz-as-btn.primary):active:not(:disabled) {
+  background: #1e40af; box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.3); }
+
+/* secondary: neutral outline that picks up the brand colour on hover */
+.cz-as-btn:not(.primary) { background: transparent; border: 1px solid #475569; color: inherit; }
+.cz-as-btn:not(.primary):hover:not(:disabled) { background: rgba(59, 130, 246, 0.1); border-color: #3b82f6; color: #93c5fd; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+.cz-as-btn:not(.primary):active:not(:disabled) { background: rgba(59, 130, 246, 0.18); }
+:root[data-theme="light"] .cz-as-btn:not(.primary) { border-color: #cbd5e1; background: #ffffff; color: #1e293b; }
+:root[data-theme="light"] .cz-as-btn:not(.primary):hover:not(:disabled) { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+:root[data-theme="light"] .cz-as-btn:not(.primary):active:not(:disabled) { background: #dbeafe; }
+
+/* cards: the View Details button just turns blue, no gradient fill */
+.cz-as-card .cz-as-btn:hover:not(:disabled) { background: #2563eb; border-color: #1d4ed8; color: #fff; }
+
+/* icons: only arrows move, and only a little */
+.cz-as-btn svg { flex: 0 0 auto; transition: transform 0.18s ease; }
+.cz-as-btn:hover:not(:disabled) .lucide-arrow-right { transform: translateX(3px); }
+.cz-as-btn:hover:not(:disabled) .lucide-arrow-left { transform: translateX(-3px); }
+
+/* keyboard focus */
+.cz-as-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+
+/* disabled */
+.cz-as-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+/* small controls */
+.cz-as-link { transition: background-color 0.15s ease, color 0.15s ease; }
+.cz-as-link:hover { transform: none; background: rgba(59, 130, 246, 0.2); }
+.cz-rs-chip { transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.2s ease; }
+.cz-rs-chip:hover { transform: none; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+.cz-rs-chip:active { transform: none; }
+
+/* wizard steps: steady, no pulsing */
+.cz-af-dot { transition: background-color 0.15s ease, box-shadow 0.2s ease, border-color 0.15s ease; }
+.cz-af-steps li.active .cz-af-dot { animation: none; background: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2); }
+.cz-af-steps button:hover .cz-af-dot { transform: none; border-color: #3b82f6; }
+.cz-af-steps button:active .cz-af-dot { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-as-btn, .cz-as-btn svg, .cz-as-link, .cz-rs-chip, .cz-af-dot { transition: none; }
+  :is(.cz-as-btn, .cz-af-actions .cz-as-btn):hover:not(:disabled),
+  :is(.cz-as-btn, .cz-af-actions .cz-as-btn):active:not(:disabled) { transform: none; }
+  .cz-as-btn:hover:not(:disabled) svg { transform: none; }
+}

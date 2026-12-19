@@ -1,0 +1,312 @@
+/* ===== Landing page look, inspired by the "Vibestack" reference =====
+   Only fonts, alignment and colours. No content or feature is changed.
+   Delete the import of this file in Landing.jsx to go back to the old look.
+   Colours are applied to the dark theme only; the light theme keeps its own colours. */
+
+/* ---------- fonts ---------- */
+.lp-root {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.lp-root h1,
+.lp-root h2,
+.lp-root h3,
+.lp-logo,
+.lp-btn,
+.lp-pill,
+.lp-link,
+.lp-step-num {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ---------- hero: centred, mock-up window underneath ---------- */
+.lp-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  padding: 64px 0 28px;
+  text-align: center;
+}
+
+.lp-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 860px;
+}
+
+.lp-hero h1 {
+  margin: 0 0 22px;
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.lp-hero p {
+  margin: 0 auto 32px;
+  max-width: 620px;
+  font-size: clamp(16px, 1.6vw, 19px);
+}
+
+.lp-hero-cta {
+  justify-content: center;
+}
+
+.lp-btn {
+  padding: 11px 24px;
+}
+
+.lp-btn-lg {
+  padding: 14px 32px;
+}
+
+/* the picture becomes a wide app window, like the dashboard screenshot of the reference */
+.lp-hero-art {
+  position: relative;
+  width: min(100%, 980px);
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.12), rgba(8, 12, 12, 0.92) 70%);
+  box-shadow: 0 40px 120px rgba(16, 185, 129, 0.14);
+}
+
+.lp-hero-art::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f87171;
+  box-shadow: 18px 0 #facc15, 36px 0 #4ade80;
+}
+
+.lp-cube {
+  width: 300px;
+  height: 300px;
+  filter: drop-shadow(0 0 34px rgba(45, 212, 191, 0.55)) !important; /* beats the inline blue glow */
+}
+
+.lp-cube ellipse { stroke: #34d399; }
+.lp-cube polygon:nth-of-type(1) { fill: #2dd4bf; stroke: #ccfbf1; }
+.lp-cube polygon:nth-of-type(2) { fill: #047857; stroke: #6ee7b7; }
+.lp-cube polygon:nth-of-type(3) { fill: #0e7490; stroke: #67e8f9; }
+
+.lp-float-code { top: 16%; left: 9%; }
+.lp-float-verdict { bottom: 12%; right: 7%; }
+
+/* ---------- language strip: plain names instead of pills ---------- */
+.lp-marquee {
+  padding: 34px 0 6px;
+}
+
+.lp-marquee span {
+  margin-right: 20px;
+  padding: 6px 30px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- sections ---------- */
+.lp-section {
+  padding: 76px 0 8px;
+}
+
+.lp-section-title {
+  max-width: 780px;
+  margin: 0 auto 44px;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.lp-features {
+  gap: 16px;
+}
+
+.lp-card {
+  border-radius: 18px;
+  text-align: left;
+}
+
+.lp-card h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lp-steps h3 {
+  font-weight: 700;
+}
+
+.lp-cta-box {
+  padding: 64px 24px;
+}
+
+.lp-cta-box h2 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* big faint brand name at the very bottom, as in the reference */
+.lp-footer {
+  overflow: hidden;
+  padding-top: 56px;
+}
+
+.lp-footer::after {
+  content: "CODEZONE";
+  content: "CODEZONE" / "";
+  display: block;
+  margin-top: 12px;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: clamp(52px, 17vw, 230px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.3), rgba(45, 212, 191, 0) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+/* ================= colours: dark theme only ================= */
+
+/* black page with green "fluted glass" beams fading out from the top */
+:root:not([data-theme="light"]) .lp-root {
+  background: #060908;
+}
+
+:root:not([data-theme="light"]) .lp-root::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 780px;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg,
+    rgba(16, 185, 129, 0.34) 0,
+    rgba(16, 185, 129, 0) 64px,
+    rgba(0, 0, 0, 0) 64px,
+    rgba(0, 0, 0, 0) 86px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+}
+
+:root:not([data-theme="light"]) .lp-bg i { opacity: 0.14; }
+:root:not([data-theme="light"]) .lp-bg i:nth-child(1) { background: #10b981; }
+:root:not([data-theme="light"]) .lp-bg i:nth-child(2) { background: #14b8a6; }
+:root:not([data-theme="light"]) .lp-bg i:nth-child(3) { background: #059669; }
+
+:root:not([data-theme="light"]) .lp-progress {
+  background: linear-gradient(90deg, #10b981, #2dd4bf, #38bdf8);
+}
+
+:root:not([data-theme="light"]) .lp-root[data-scrolled] .lp-header {
+  background-color: rgba(6, 9, 8, 0.7);
+}
+
+:root:not([data-theme="light"]) .lp-pill {
+  background: rgba(45, 212, 191, 0.1);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: #99f6e4;
+}
+
+:root:not([data-theme="light"]) .lp-root .lp-hero h1 .lp-accent {
+  background-image: linear-gradient(90deg, #34d399, #2dd4bf, #38bdf8, #34d399);
+  background-size: 300% 100%;
+}
+
+:root:not([data-theme="light"]) .lp-hero p { color: #b6c2bf; }
+:root:not([data-theme="light"]) .lp-langs { color: #7c8c88; }
+
+:root:not([data-theme="light"]) .lp-btn-primary {
+  background: linear-gradient(90deg, #059669, #0d9488, #0891b2);
+  border-color: rgba(94, 234, 212, 0.5);
+  box-shadow: 0 0 24px rgba(20, 184, 166, 0.35);
+}
+
+:root:not([data-theme="light"]) .lp-btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #e6efed;
+}
+
+:root:not([data-theme="light"]) .lp-marquee span {
+  color: rgba(226, 240, 237, 0.62);
+}
+
+:root:not([data-theme="light"]) .lp-section-title {
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff 45%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root:not([data-theme="light"]) .lp-card {
+  background: linear-gradient(160deg, rgba(45, 212, 191, 0.1), rgba(255, 255, 255, 0.02) 38%, rgba(0, 0, 0, 0.45));
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+:root:not([data-theme="light"]) .lp-card:hover { border-color: #2dd4bf; }
+
+:root:not([data-theme="light"]) .lp-card::before {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 191, 0.2), transparent 70%);
+}
+
+:root:not([data-theme="light"]) .lp-card-icon {
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
+}
+
+:root:not([data-theme="light"]) .lp-card p,
+:root:not([data-theme="light"]) .lp-steps p {
+  color: #93a3a0;
+}
+
+/* contest and certificate slider */
+:root:not([data-theme="light"]) .ls-slider {
+  --ls-bg: linear-gradient(160deg, rgba(45, 212, 191, 0.1), rgba(255, 255, 255, 0.02) 40%, rgba(0, 0, 0, 0.5));
+  --ls-card: rgba(12, 20, 19, 0.85);
+  --ls-border: rgba(255, 255, 255, 0.1);
+  --ls-muted: #b6c2bf;
+  --ls-accent: #5eead4;
+}
+
+:root:not([data-theme="light"]) .ls-timer div { background: linear-gradient(90deg, #10b981, #38bdf8); }
+:root:not([data-theme="light"]) .ls-controls .ls-dot.on { background: #2dd4bf; }
+:root:not([data-theme="light"]) .ls-fill { background: linear-gradient(90deg, #10b981, #2dd4bf); }
+
+/* how it works */
+:root:not([data-theme="light"]) .lp-step-num { background: linear-gradient(135deg, #059669, #0d9488); }
+:root:not([data-theme="light"]) .lp-steps::after { background: linear-gradient(180deg, #2dd4bf, #34d399, #38bdf8); }
+
+/* final call to action: green glow rising from the bottom */
+:root:not([data-theme="light"]) .lp-cta-box {
+  background: radial-gradient(120% 150% at 50% 125%, rgba(16, 185, 129, 0.38), rgba(6, 10, 9, 0.96) 62%), #070c0b;
+  background-size: 100% 100% !important;
+  animation: none;
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+:root:not([data-theme="light"]) .lp-cta-box p { color: #b6c2bf; }
+:root:not([data-theme="light"]) .lp-footer { color: #6f807c; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 560px) {
+  .lp-hero { gap: 36px; padding-top: 40px; }
+  .lp-hero-art { min-height: 340px; }
+  .lp-cube { width: 200px; height: 200px; }
+  .lp-section { padding-top: 56px; }
+}

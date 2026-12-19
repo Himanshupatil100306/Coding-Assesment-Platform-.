@@ -1,0 +1,81 @@
+/* Sidebar styling on top of Home.css: calm and neutral, with one accent colour. */
+
+/* "Back to problems" button on the admin edit page */
+.cz-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(90deg, #0284c7, #2563eb, #4f46e5);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cz-back-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.4); }
+.cz-back-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.cz-back-btn svg { transition: transform 0.2s ease; }
+.cz-back-btn:hover svg { transform: translateX(-3px); }
+
+/* Stays on screen while the page scrolls */
+.cz-dash-layout .cz-sidebar {
+  position: sticky;
+  top: 18px;
+  align-self: flex-start;
+  height: calc(100vh - 36px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.cz-dash-layout .cz-sidebar::-webkit-scrollbar { display: none; }
+
+.cz-dash-layout .cz-nav-list { gap: 2px; }
+
+.cz-dash-layout .cz-nav-item {
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.cz-dash-layout .cz-nav-item > svg { flex-shrink: 0; }
+
+.cz-dash-layout .cz-nav-item.active {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: transparent;
+  box-shadow: none;
+  color: #bfdbfe;
+}
+
+:root[data-theme="light"] .cz-dash-layout .cz-sidebar { background: #ffffff; }
+:root[data-theme="light"] .cz-dash-layout .cz-nav-item:hover { background: #f1f5f9; }
+:root[data-theme="light"] .cz-dash-layout .cz-nav-item.active { background: #eff6ff; color: #1d4ed8; }
+
+/* Menu names, icons and spacing grow and shrink with the window height, within readable limits */
+.cz-dash-layout .cz-nav-list { gap: clamp(2px, 0.6vh, 8px); }
+.cz-dash-layout .cz-nav-list .cz-nav-item {
+  font-size: clamp(13px, 1.85vh, 17px);
+  padding: clamp(7px, 1.4vh, 15px) 12px;
+  line-height: 1.3;
+}
+.cz-dash-layout .cz-nav-list .cz-nav-item > svg {
+  width: clamp(16px, 2.2vh, 20px);
+  height: clamp(16px, 2.2vh, 20px);
+}
+/* Assessments sub-menu names stay one step smaller */
+.cz-dash-layout .cz-nav-list > div .cz-nav-item:not([aria-expanded]) {
+  font-size: clamp(12px, 1.6vh, 15px);
+  padding-top: clamp(6px, 1vh, 11px);
+  padding-bottom: clamp(6px, 1vh, 11px);
+}
+
+/* On short screens the promo card would only add scrolling */
+@media (max-height: 820px) {
+  .cz-dash-layout .cz-sidebar-promo { display: none; }
+}

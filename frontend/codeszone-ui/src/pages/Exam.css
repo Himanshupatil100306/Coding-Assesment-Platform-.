@@ -1,0 +1,43 @@
+/* Candidate examination pages */
+.cz-ex-page { max-width: 760px; margin: 40px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+.cz-ex-page .cz-glass-panel { padding: 20px; }
+.cz-ex-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
+.cz-ex-facts dt { opacity: 0.7; }
+.cz-ex-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.cz-ex-count { font-size: 20px; }
+.cz-ex-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.cz-ex-check { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+.cz-ex-checks { list-style: none; padding: 0; }
+.cz-ex-checks li { padding: 6px 0; }
+.cz-ex-checks p { margin: 4px 0 0; }
+
+.cz-ex-room { min-height: 100vh; padding: 0 16px 160px; }
+.cz-ex-bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  justify-content: space-between; padding: 12px 0; background: var(--cz-ex-bg, #0b1120); }
+:root[data-theme="light"] .cz-ex-bar { --cz-ex-bg: #f8fafc; }
+.cz-ex-time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.cz-ex-time.low { color: #ef4444; }
+.cz-ex-banner { margin: 8px 0; padding: 12px; }
+.cz-ex-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.cz-ex-num { min-width: 40px; padding: 8px; border-radius: 8px; border: 1px solid #64748b; background: transparent; color: inherit; cursor: pointer; }
+.cz-ex-num.some { border-color: #f59e0b; }
+.cz-ex-num.done { border-color: #22c55e; }
+.cz-ex-num.current { background: #2563eb; color: #fff; }
+.cz-ex-body { display: flex; flex-direction: column; gap: 14px; }
+.cz-ex-body.coding { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+.cz-ex-question { padding: 16px; overflow-wrap: anywhere; }
+.cz-ex-room pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow: auto; padding: 10px;
+  border-radius: 8px; border: 1px solid rgba(100, 116, 139, 0.4); }
+.cz-ex-answer { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cz-ex-answer fieldset, .cz-ex-answer .cz-glass-panel { padding: 14px; }
+.cz-ex-editor { height: 55vh; min-height: 320px; border: 1px solid rgba(100, 116, 139, 0.4); }
+.cz-ex-text { width: 100%; min-height: 260px; box-sizing: border-box; padding: 12px; border-radius: 8px;
+  background: transparent; color: inherit; border: 1px solid #64748b; font-family: monospace; }
+.cz-ex-text.small { min-height: 90px; margin: 8px 0; }
+.cz-ex-lang select { padding: 6px 10px; border-radius: 6px; }
+
+@media (max-width: 900px) {
+  .cz-ex-body.coding { grid-template-columns: minmax(0, 1fr); }
+  .cz-ex-facts { grid-template-columns: 1fr; gap: 2px; }
+  .cz-ex-facts dd { margin-bottom: 8px; }
+}

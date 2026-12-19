@@ -1,0 +1,261 @@
+/* ===== Landing page animations (works in the dark and the light theme) ===== */
+
+.lp-root {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip; /* "clip" (not "hidden") keeps the sticky header working */
+}
+
+/* ---------- scroll progress bar ---------- */
+.lp-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 60;
+  background: linear-gradient(90deg, #38bdf8, #6366f1, #a855f7);
+  transform-origin: left;
+  transform: scaleX(var(--lp-progress, 0));
+}
+
+/* ---------- sticky header that turns into glass on scroll ---------- */
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin: 0 calc(-1 * clamp(18px, 6vw, 80px));
+  padding: 22px clamp(18px, 6vw, 80px);
+  transition: padding 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lp-root[data-scrolled] .lp-header {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background-color: rgba(9, 13, 22, 0.75);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="light"] .lp-root[data-scrolled] .lp-header {
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+}
+
+.lp-logo > span:first-child { display: inline-block; animation: lp-spin 8s linear infinite; }
+
+/* ---------- moving colour blobs in the background ---------- */
+.lp-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lp-bg i {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  animation: lp-drift 14s ease-in-out infinite alternate;
+}
+
+.lp-bg i:nth-child(1) { top: 40px; left: -120px; background: #38bdf8; }
+.lp-bg i:nth-child(2) { top: 260px; right: -100px; background: #8b5cf6; animation-delay: -5s; }
+.lp-bg i:nth-child(3) { top: 62%; left: 30%; background: #2563eb; animation-delay: -9s; }
+
+/* ---------- hero: entrance ---------- */
+.lp-hero-text > * { animation: lp-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.lp-hero-text > :nth-child(2) { animation-delay: 0.12s; }
+.lp-hero-text > :nth-child(3) { animation-delay: 0.24s; }
+.lp-hero-text > :nth-child(4) { animation-delay: 0.36s; }
+.lp-hero-text > :nth-child(5) { animation-delay: 0.48s; }
+
+.lp-root .lp-hero h1 .lp-accent {
+  background-image: linear-gradient(90deg, #0ea5e9, #4f46e5, #a855f7, #0ea5e9);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: lp-shine 7s linear infinite;
+}
+
+/* ---------- hero: live art, moves a little when scrolling ---------- */
+.lp-hero-art { translate: 0 calc(var(--lp-y, 0) * 0.12px); }
+.lp-cube { animation: lp-bob 5s ease-in-out infinite; }
+.lp-cube ellipse { animation: lp-dash 1.4s linear infinite; }
+.lp-float-code { animation: lp-bob 4s ease-in-out -2s infinite; }
+.lp-float-verdict { animation: lp-bob 6s ease-in-out -1s infinite; width: 250px; max-width: 80%; }
+
+.lp-dots { display: flex; gap: 5px; margin-bottom: 8px; }
+.lp-dots i { width: 8px; height: 8px; border-radius: 50%; background: #f87171; }
+.lp-dots i:nth-child(2) { background: #facc15; }
+.lp-dots i:nth-child(3) { background: #4ade80; }
+
+.lp-code {
+  margin: 0;
+  min-height: 54px;
+  font-size: 11px;
+  line-height: 18px;
+  white-space: pre-wrap;
+  color: #7dd3fc;
+}
+:root[data-theme="light"] .lp-code { color: #0369a1; }
+
+.lp-caret {
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: currentColor;
+  animation: lp-blink 0.9s steps(1) infinite;
+}
+
+.lp-verdict {
+  margin-top: 8px;
+  color: #4ade80;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.lp-verdict.on { opacity: 1; transform: none; }
+:root[data-theme="light"] .lp-verdict { color: #15803d; }
+
+/* ---------- buttons: shine sweep ---------- */
+.lp-btn-primary { position: relative; overflow: hidden; }
+.lp-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  animation: lp-sweep 3.5s ease-in-out infinite;
+}
+
+/* ---------- moving strip of languages ---------- */
+.lp-marquee {
+  overflow: hidden;
+  padding: 18px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.lp-marquee-track { display: flex; width: max-content; animation: lp-marquee 24s linear infinite; }
+.lp-marquee:hover .lp-marquee-track { animation-play-state: paused; }
+.lp-marquee span {
+  margin-right: 16px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: rgba(99, 102, 241, 0.08);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- reveal on scroll ---------- */
+/* uses "translate" and "scale", so the hover "transform" of the cards still works */
+.lp-anim [data-reveal] {
+  opacity: 0;
+  translate: 0 50px;
+  scale: 0.95;
+  transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.7s ease,
+    transform 0.2s ease, border-color 0.2s ease;
+  transition-delay: var(--delay, 0s), var(--delay, 0s), var(--delay, 0s), 0s, 0s;
+}
+.lp-anim [data-reveal="left"] { translate: -60px 0; }
+.lp-anim [data-reveal="right"] { translate: 60px 0; }
+.lp-anim [data-reveal][data-shown] { opacity: 1; translate: 0 0; scale: 1; }
+
+/* ---------- feature cards: light that follows the mouse ---------- */
+.lp-card { position: relative; overflow: hidden; }
+.lp-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.22), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.lp-card:hover::before { opacity: 1; }
+.lp-card-icon { transition: transform 0.35s ease; }
+.lp-card:hover .lp-card-icon { transform: rotate(-10deg) scale(1.15); }
+
+/* ---------- how it works ---------- */
+.lp-steps {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.lp-steps::before,
+.lp-steps::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 23px;
+  width: 4px;
+  border-radius: 4px;
+}
+.lp-steps::before { background: rgba(148, 163, 184, 0.25); }
+.lp-steps::after {
+  background: linear-gradient(180deg, #38bdf8, #6366f1, #a855f7);
+  transform-origin: top;
+  transform: scaleY(var(--lp-steps, 0)); /* fills as you scroll */
+}
+.lp-steps li { display: flex; align-items: center; gap: 22px; padding: 18px 0; }
+.lp-step-num {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+}
+.lp-steps [data-shown] .lp-step-num { animation: lp-pop 0.9s ease 0.2s; }
+.lp-steps h3 { margin: 0 0 4px; }
+.lp-steps p { margin: 0; color: #94a3b8; line-height: 1.6; }
+:root[data-theme="light"] .lp-steps p { color: #475569; }
+
+.lp-cta-box { background-size: 200% 100% !important; animation: lp-pan 8s ease-in-out infinite alternate; }
+
+/* ---------- keyframes ---------- */
+@keyframes lp-rise { from { opacity: 0; transform: translateY(30px); } }
+@keyframes lp-shine { to { background-position: -300% 0; } }
+@keyframes lp-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes lp-dash { to { stroke-dashoffset: -28; } }
+@keyframes lp-spin { to { transform: rotate(360deg); } }
+@keyframes lp-drift { to { transform: translate(110px, 70px) scale(1.2); } }
+@keyframes lp-blink { 50% { opacity: 0; } }
+@keyframes lp-sweep { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+@keyframes lp-marquee { to { transform: translateX(-50%); } }
+@keyframes lp-pop { 0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); } 100% { box-shadow: 0 0 0 18px rgba(99, 102, 241, 0); } }
+@keyframes lp-pan { to { background-position: 100% 0; } }
+
+@media (max-width: 560px) {
+  .lp-float-code { top: 0; left: 0; }
+  .lp-float-verdict { bottom: 0; right: 0; width: 220px; }
+}
+
+/* people who turned animations off in their system settings get a still page */
+@media (prefers-reduced-motion: reduce) {
+  .lp-root *,
+  .lp-root *::before,
+  .lp-root *::after { animation: none !important; transition: none !important; }
+  .lp-anim [data-reveal] { opacity: 1; translate: 0 0; scale: 1; }
+  .lp-hero-art { translate: none; }
+  .lp-steps::after { transform: none; }
+}

@@ -1,0 +1,185 @@
+/* ===== Contest and certificate slider on the landing page ===== */
+.ls-slider {
+  --ls-bg: linear-gradient(135deg, #0f172a, #17163a);
+  --ls-card: rgba(30, 41, 59, 0.8);
+  --ls-border: rgba(99, 102, 241, 0.35);
+  --ls-muted: #cbd5e1;
+  --ls-accent: #7dd3fc;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 14px;
+  border-radius: 26px;
+  border: 1px solid var(--ls-border);
+  background: var(--ls-bg);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="light"] .ls-slider {
+  --ls-bg: linear-gradient(135deg, #ffffff, #eef2ff);
+  --ls-card: #ffffff;
+  --ls-border: #c7d2fe;
+  --ls-muted: #334155;
+  --ls-accent: #0369a1;
+}
+
+/* all slides share one grid cell, so the height fits the tallest one */
+.ls-stage { display: grid; }
+
+.ls-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 40px 48px 28px;
+  opacity: 0;
+  visibility: hidden; /* hidden slides cannot be clicked or reached with the keyboard */
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.7s;
+}
+.ls-slide.before { transform: translateX(-80px); }
+.ls-slide.after { transform: translateX(80px); }
+.ls-slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+}
+
+.ls-tag { font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--ls-accent); }
+.ls-text h3 { margin: 10px 0 18px; font-size: clamp(22px, 3vw, 32px); line-height: 1.25; }
+.ls-text ul { list-style: none; padding: 0; margin: 0 0 24px; color: var(--ls-muted); }
+.ls-text li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; line-height: 1.5; }
+.ls-text li svg { flex-shrink: 0; margin-top: 4px; color: #22c55e; }
+.ls-slide.active .ls-pop { animation: ls-in 0.6s ease calc(var(--i) * 0.15s + 0.2s) backwards; }
+
+.ls-art { position: relative; display: flex; justify-content: center; align-items: center; min-height: 280px; }
+
+/* ---------- contest picture ---------- */
+.ls-sample { position: absolute; top: 0; right: 0; font-size: 11px; font-weight: 700; color: var(--ls-muted); }
+.ls-board {
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--ls-card);
+  border: 1px solid var(--ls-border);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+}
+.ls-board-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.ls-live { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; color: #16a34a; }
+.ls-live::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; animation: ls-pulse 1.4s ease-out infinite; }
+.ls-trophy { color: #eab308; }
+.ls-slide.active .ls-trophy { animation: ls-wiggle 2.4s ease-in-out infinite; }
+.ls-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; font-weight: 700; font-size: 14px; }
+.ls-row span { width: 30px; text-align: right; }
+.ls-track { flex: 1; height: 10px; border-radius: 10px; overflow: hidden; background: rgba(148, 163, 184, 0.25); }
+.ls-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, #38bdf8, #6366f1); transform-origin: left; }
+.ls-slide.active .ls-fill { animation: ls-grow 1.2s ease 0.5s backwards; }
+
+/* ---------- certificate picture (same cream paper in both themes) ---------- */
+.ls-cert {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  padding: 28px 20px 22px;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1e293b;
+  background: #fffdf7;
+  border: 5px solid #b8860b;
+  outline: 1px solid #1e3a8a;
+  outline-offset: -11px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+.ls-slide.active .ls-cert { animation: ls-flip 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+/* light passing over the paper */
+.ls-cert::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 35%;
+  background: linear-gradient(100deg, transparent, rgba(250, 204, 21, 0.3), transparent);
+  transform: skewX(-20deg);
+  animation: ls-sweep 3.2s ease-in-out infinite;
+}
+.ls-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-22deg);
+  font-size: 46px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(30, 58, 138, 0.11);
+}
+.ls-cert-brand { font-size: 12px; font-weight: 700; letter-spacing: 5px; color: #1e3a8a; }
+.ls-cert-title { margin-top: 14px; font-size: 15px; letter-spacing: 1px; }
+.ls-cert-name { margin-top: 18px; font-size: 30px; font-style: italic; font-weight: 700; color: #1e3a8a; }
+.ls-cert-line { width: 70%; height: 1px; margin: 6px auto 10px; background: #b8860b; }
+.ls-cert-text { font-size: 12px; font-style: italic; color: #475569; }
+.ls-seal {
+  width: 56px;
+  height: 56px;
+  margin: 16px auto 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: radial-gradient(circle, #eab308, #a16207);
+}
+.ls-slide.active .ls-seal { animation: ls-stamp 0.7s ease 0.9s backwards; }
+
+/* ---------- timer bar and buttons ---------- */
+.ls-timer { height: 4px; margin: 0 48px; border-radius: 4px; overflow: hidden; background: rgba(148, 163, 184, 0.25); }
+.ls-timer div {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #a855f7);
+  transform-origin: left;
+  animation: ls-grow 6s linear forwards;
+}
+.ls-slider:hover .ls-timer div,
+.ls-slider:focus-within .ls-timer div,
+.ls-slider.stopped .ls-timer div { animation-play-state: paused; }
+
+.ls-controls { display: flex; justify-content: center; align-items: center; gap: 12px; padding-top: 14px; }
+.ls-controls button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--ls-border);
+  background: var(--ls-card);
+  color: inherit;
+  cursor: pointer;
+}
+.ls-controls .ls-dot { width: 11px; height: 11px; background: rgba(148, 163, 184, 0.55); border: none; transition: width 0.3s ease; }
+.ls-controls .ls-dot.on { width: 30px; border-radius: 10px; background: #6366f1; }
+
+@keyframes ls-in { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes ls-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ls-pulse { from { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } to { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } }
+@keyframes ls-wiggle { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-16deg); } 86% { transform: rotate(14deg); } }
+@keyframes ls-flip { from { opacity: 0; transform: perspective(900px) rotateY(70deg) scale(0.85); } }
+@keyframes ls-stamp { from { opacity: 0; transform: scale(2.4) rotate(-40deg); } }
+@keyframes ls-sweep { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+
+@media (max-width: 800px) {
+  .ls-slide { grid-template-columns: 1fr; padding: 28px 20px 20px; }
+  .ls-timer { margin: 0 20px; }
+}
+
+/* With animations turned off the timer never ends, so slides change only with the buttons. */
+@media (prefers-reduced-motion: reduce) {
+  .ls-slide, .ls-slide.active { transition: none; transform: none; }
+  .ls-timer { display: none; }
+}
